@@ -5,6 +5,8 @@ CONFIG += c++11
 SOURCES += \
     App_About.cpp \
     App_BaseViewer.cpp \
+    App_StreamCell.cpp \
+    App_CellPopup.cpp \
     App_Display.cpp \
     App_LatencyAnalyzer.cpp \
     App_RtpViewer.cpp \
@@ -17,6 +19,8 @@ SOURCES += \
 HEADERS += \
     App_About.h \
     App_BaseViewer.h \
+    App_StreamCell.h \
+    App_CellPopup.h \
     App_Display.h \
     App_LatencyAnalyzer.h \
     App_RtpViewer.h \

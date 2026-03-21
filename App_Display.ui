@@ -6,253 +6,298 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>900</width>
-    <height>610</height>
+    <width>1000</width>
+    <height>680</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Stream Viewer</string>
   </property>
+
   <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="verticalLayout">
+   <layout class="QVBoxLayout" name="verticalLayout" >
+    <property name="margin">
+     <number>4</number>
+    </property>
+
+    <!-- ===================== TAB WIDGET ===================== -->
     <item>
-     <widget class="VideoLabel" name="videoLabel">
-      <property name="minimumSize">
-       <size>
-        <width>640</width>
-        <height>400</height>
-       </size>
-      </property>
-      <property name="frameShape">
-       <enum>QFrame::Box</enum>
-      </property>
-      <property name="text">
-       <string/>
-      </property>
-      <property name="alignment">
-       <set>Qt::AlignCenter</set>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QFrame" name="frameButtons">
-      <property name="frameShape">
-       <enum>QFrame::NoFrame</enum>
-      </property>
-      <layout class="QHBoxLayout" name="layoutButtons">
-       <item>
-        <spacer name="leftSpacer">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>40</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <widget class="QPushButton" name="btnSnapshot">
-         <property name="toolTip">
-          <string>현재 프레임을 캡처</string>
-         </property>
-         <property name="text">
-          <string>📸 Snapshot</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="btnRecord">
-         <property name="toolTip">
-          <string>영상 녹화 시작/정지</string>
-         </property>
-         <property name="text">
-          <string>🔴 Record</string>
-         </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <spacer name="rightSpacer">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>40</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item>
-     <widget class="QFrame" name="frameStreamInfo">
-      <property name="frameShape">
-       <enum>QFrame::Box</enum>
-      </property>
-      <property name="frameShadow">
-       <enum>QFrame::Sunken</enum>
-      </property>
-      <layout class="QVBoxLayout" name="layoutStreamInfo">
-       <item>
-        <widget class="QFrame" name="frameBasicInfo">
-         <property name="frameShape">
-          <enum>QFrame::StyledPanel</enum>
-         </property>
-         <layout class="QGridLayout" name="gridLayoutBasic">
-          <item row="0" column="0">
-           <widget class="QLabel" name="labelUriTitle">
-            <property name="text">
-             <string>URI:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="1">
-           <widget class="QLabel" name="labelUri">
-            <property name="text">
-             <string>--</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="2">
-           <widget class="QLabel" name="labelFpsTitle">
-            <property name="text">
-             <string>FPS:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="3">
-           <widget class="QLabel" name="labelFps">
-            <property name="text">
-             <string>--</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="4">
-           <widget class="QLabel" name="labelResTitle">
-            <property name="text">
-             <string>RES:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="5">
-           <widget class="QLabel" name="labelRes">
-            <property name="text">
-             <string>--</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="6">
-           <widget class="QLabel" name="labelCodecTitle">
-            <property name="text">
-             <string>CODEC:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="7">
-           <widget class="QLabel" name="labelCodec">
-            <property name="text">
-             <string>--</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="8">
-           <widget class="QLabel" name="labelStatusTitle">
-            <property name="text">
-             <string>Status:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="9">
-           <widget class="QLabel" name="labelStatus">
-            <property name="text">
-             <string>Disconnected</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <widget class="QFrame" name="frameLatency">
-         <property name="frameShape">
-          <enum>QFrame::StyledPanel</enum>
-         </property>
-         <layout class="QGridLayout" name="gridLayoutLatency">
-          <item row="0" column="0">
-           <widget class="QLabel" name="labelLatHeader">
-            <property name="text">
-             <string>Latency (ms):</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="1">
-           <widget class="QLabel" name="labelDecTitle">
-            <property name="text">
-             <string>Decoding:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="2">
-           <widget class="QLabel" name="labelDecLatency">
-            <property name="text">
-             <string>--</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="3">
-           <widget class="QLabel" name="labelDispTitle">
-            <property name="text">
-             <string>Display:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="4">
-           <widget class="QLabel" name="labelDispLatency">
-            <property name="text">
-             <string>--</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </widget>
-       </item>
-      </layout>
+     <widget class="QTabWidget" name="tabWidget">
+
+      <!-- =================== TAB 1: Single =================== -->
+      <widget class="QWidget" name="tabSingle">
+       <attribute name="title">
+        <string>Single</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layoutSingle">
+
+        <item>
+         <widget class="VideoLabel" name="videoLabel">
+          <property name="minimumSize">
+           <size>
+            <width>640</width>
+            <height>400</height>
+           </size>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::Box</enum>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QFrame" name="frameButtons">
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <layout class="QHBoxLayout" name="layoutButtons">
+           <item>
+            <spacer name="leftSpacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size><width>40</width><height>20</height></size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnSnapshot">
+             <property name="toolTip"><string>현재 프레임을 캡처</string></property>
+             <property name="text"><string>📸 Snapshot</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnRecord">
+             <property name="toolTip"><string>영상 녹화 시작/정지</string></property>
+             <property name="text"><string>🔴 Record</string></property>
+             <property name="checkable"><bool>true</bool></property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="rightSpacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size><width>40</width><height>20</height></size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <item>
+         <widget class="QFrame" name="frameStreamInfo">
+          <property name="frameShape"><enum>QFrame::Box</enum></property>
+          <property name="frameShadow"><enum>QFrame::Sunken</enum></property>
+          <layout class="QVBoxLayout" name="layoutStreamInfo">
+           <item>
+            <widget class="QFrame" name="frameBasicInfo">
+             <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+             <layout class="QGridLayout" name="gridLayoutBasic">
+              <item row="0" column="0"><widget class="QLabel" name="labelUriTitle"><property name="text"><string>URI:</string></property></widget></item>
+              <item row="0" column="1"><widget class="QLabel" name="labelUri"><property name="text"><string>--</string></property></widget></item>
+              <item row="0" column="2"><widget class="QLabel" name="labelFpsTitle"><property name="text"><string>FPS:</string></property></widget></item>
+              <item row="0" column="3"><widget class="QLabel" name="labelFps"><property name="text"><string>--</string></property></widget></item>
+              <item row="0" column="4"><widget class="QLabel" name="labelResTitle"><property name="text"><string>RES:</string></property></widget></item>
+              <item row="0" column="5"><widget class="QLabel" name="labelRes"><property name="text"><string>--</string></property></widget></item>
+              <item row="0" column="6"><widget class="QLabel" name="labelCodecTitle"><property name="text"><string>CODEC:</string></property></widget></item>
+              <item row="0" column="7"><widget class="QLabel" name="labelCodec"><property name="text"><string>--</string></property></widget></item>
+              <item row="0" column="8"><widget class="QLabel" name="labelStatusTitle"><property name="text"><string>Status:</string></property></widget></item>
+              <item row="0" column="9"><widget class="QLabel" name="labelStatus"><property name="text"><string>Disconnected</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="frameLatency">
+             <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+             <layout class="QGridLayout" name="gridLayoutLatency">
+              <item row="0" column="0"><widget class="QLabel" name="labelLatHeader"><property name="text"><string>Latency (ms):</string></property></widget></item>
+              <item row="0" column="1"><widget class="QLabel" name="labelDecTitle"><property name="text"><string>Decoding:</string></property></widget></item>
+              <item row="0" column="2"><widget class="QLabel" name="labelDecLatency"><property name="text"><string>--</string></property></widget></item>
+              <item row="0" column="3"><widget class="QLabel" name="labelDispTitle"><property name="text"><string>Display:</string></property></widget></item>
+              <item row="0" column="4"><widget class="QLabel" name="labelDispLatency"><property name="text"><string>--</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+       </layout>
+      </widget>
+      <!-- =================== END TAB 1 =================== -->
+
+      <!-- =================== TAB 2: Multi =================== -->
+      <widget class="QWidget" name="tabMulti">
+       <attribute name="title">
+        <string>Multi (2×2)</string>
+       </attribute>
+       <layout class="QGridLayout" name="gridLayoutMulti">
+        <property name="spacing"><number>4</number></property>
+
+        <!-- ── Cell 0 (row0, col0) ── -->
+        <item row="0" column="0">
+         <widget class="QFrame" name="cellFrame0">
+          <property name="frameShape"><enum>QFrame::Box</enum></property>
+          <layout class="QVBoxLayout" name="cellLayout0">
+           <property name="spacing"><number>2</number></property>
+           <property name="margin"><number>2</number></property>
+           <item>
+            <widget class="QLabel" name="cellVideo0">
+             <property name="minimumSize"><size><width>300</width><height>200</height></size></property>
+             <property name="styleSheet"><string notr="true">background-color: black; color: gray;</string></property>
+             <property name="text"><string>No Signal</string></property>
+             <property name="alignment"><set>Qt::AlignCenter</set></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="cellInfoFrame0">
+             <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+             <property name="maximumHeight"><number>22</number></property>
+             <layout class="QHBoxLayout" name="cellInfoLayout0">
+              <property name="margin"><number>1</number></property>
+              <item><widget class="QLabel" name="cellUri0"><property name="text"><string>URI: --</string></property><property name="styleSheet"><string notr="true">color: gray; font-size: 8pt;</string></property></widget></item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property></spacer></item>
+              <item><widget class="QLabel" name="cellFps0"><property name="text"><string>-- fps</string></property><property name="styleSheet"><string notr="true">font-size: 8pt;</string></property></widget></item>
+              <item><widget class="QLabel" name="cellStatus0"><property name="text"><string>●</string></property><property name="styleSheet"><string notr="true">color: gray; font-size: 10pt;</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <!-- ── Cell 1 (row0, col1) ── -->
+        <item row="0" column="1">
+         <widget class="QFrame" name="cellFrame1">
+          <property name="frameShape"><enum>QFrame::Box</enum></property>
+          <layout class="QVBoxLayout" name="cellLayout1">
+           <property name="spacing"><number>2</number></property>
+           <property name="margin"><number>2</number></property>
+           <item>
+            <widget class="QLabel" name="cellVideo1">
+             <property name="minimumSize"><size><width>300</width><height>200</height></size></property>
+             <property name="styleSheet"><string notr="true">background-color: black; color: gray;</string></property>
+             <property name="text"><string>No Signal</string></property>
+             <property name="alignment"><set>Qt::AlignCenter</set></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="cellInfoFrame1">
+             <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+             <property name="maximumHeight"><number>22</number></property>
+             <layout class="QHBoxLayout" name="cellInfoLayout1">
+              <property name="margin"><number>1</number></property>
+              <item><widget class="QLabel" name="cellUri1"><property name="text"><string>URI: --</string></property><property name="styleSheet"><string notr="true">color: gray; font-size: 8pt;</string></property></widget></item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property></spacer></item>
+              <item><widget class="QLabel" name="cellFps1"><property name="text"><string>-- fps</string></property><property name="styleSheet"><string notr="true">font-size: 8pt;</string></property></widget></item>
+              <item><widget class="QLabel" name="cellStatus1"><property name="text"><string>●</string></property><property name="styleSheet"><string notr="true">color: gray; font-size: 10pt;</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <!-- ── Cell 2 (row1, col0) ── -->
+        <item row="1" column="0">
+         <widget class="QFrame" name="cellFrame2">
+          <property name="frameShape"><enum>QFrame::Box</enum></property>
+          <layout class="QVBoxLayout" name="cellLayout2">
+           <property name="spacing"><number>2</number></property>
+           <property name="margin"><number>2</number></property>
+           <item>
+            <widget class="QLabel" name="cellVideo2">
+             <property name="minimumSize"><size><width>300</width><height>200</height></size></property>
+             <property name="styleSheet"><string notr="true">background-color: black; color: gray;</string></property>
+             <property name="text"><string>No Signal</string></property>
+             <property name="alignment"><set>Qt::AlignCenter</set></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="cellInfoFrame2">
+             <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+             <property name="maximumHeight"><number>22</number></property>
+             <layout class="QHBoxLayout" name="cellInfoLayout2">
+              <property name="margin"><number>1</number></property>
+              <item><widget class="QLabel" name="cellUri2"><property name="text"><string>URI: --</string></property><property name="styleSheet"><string notr="true">color: gray; font-size: 8pt;</string></property></widget></item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property></spacer></item>
+              <item><widget class="QLabel" name="cellFps2"><property name="text"><string>-- fps</string></property><property name="styleSheet"><string notr="true">font-size: 8pt;</string></property></widget></item>
+              <item><widget class="QLabel" name="cellStatus2"><property name="text"><string>●</string></property><property name="styleSheet"><string notr="true">color: gray; font-size: 10pt;</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <!-- ── Cell 3 (row1, col1) ── -->
+        <item row="1" column="1">
+         <widget class="QFrame" name="cellFrame3">
+          <property name="frameShape"><enum>QFrame::Box</enum></property>
+          <layout class="QVBoxLayout" name="cellLayout3">
+           <property name="spacing"><number>2</number></property>
+           <property name="margin"><number>2</number></property>
+           <item>
+            <widget class="QLabel" name="cellVideo3">
+             <property name="minimumSize"><size><width>300</width><height>200</height></size></property>
+             <property name="styleSheet"><string notr="true">background-color: black; color: gray;</string></property>
+             <property name="text"><string>No Signal</string></property>
+             <property name="alignment"><set>Qt::AlignCenter</set></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QFrame" name="cellInfoFrame3">
+             <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+             <property name="maximumHeight"><number>22</number></property>
+             <layout class="QHBoxLayout" name="cellInfoLayout3">
+              <property name="margin"><number>1</number></property>
+              <item><widget class="QLabel" name="cellUri3"><property name="text"><string>URI: --</string></property><property name="styleSheet"><string notr="true">color: gray; font-size: 8pt;</string></property></widget></item>
+              <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>0</width><height>0</height></size></property></spacer></item>
+              <item><widget class="QLabel" name="cellFps3"><property name="text"><string>-- fps</string></property><property name="styleSheet"><string notr="true">font-size: 8pt;</string></property></widget></item>
+              <item><widget class="QLabel" name="cellStatus3"><property name="text"><string>●</string></property><property name="styleSheet"><string notr="true">color: gray; font-size: 10pt;</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+       </layout>
+      </widget>
+      <!-- =================== END TAB 2 =================== -->
+
      </widget>
     </item>
    </layout>
   </widget>
+
   <widget class="QToolBar" name="toolBar">
-   <property name="windowTitle">
-    <string>ToolBar</string>
-   </property>
-   <attribute name="toolBarArea">
-    <enum>TopToolBarArea</enum>
-   </attribute>
-   <attribute name="toolBarBreak">
-    <bool>false</bool>
-   </attribute>
+   <property name="windowTitle"><string>ToolBar</string></property>
+   <attribute name="toolBarArea"><enum>TopToolBarArea</enum></attribute>
+   <attribute name="toolBarBreak"><bool>false</bool></attribute>
    <addaction name="actionSettings"/>
    <addaction name="actionHelp"/>
   </widget>
+
   <action name="actionSettings">
-   <property name="text">
-    <string>⚙ Settings</string>
-   </property>
+   <property name="text"><string>⚙ Settings</string></property>
   </action>
   <action name="actionHelp">
-   <property name="text">
-    <string>❓ About</string>
-   </property>
+   <property name="text"><string>❓ About</string></property>
   </action>
+
  </widget>
+
  <customwidgets>
   <customwidget>
    <class>VideoLabel</class>

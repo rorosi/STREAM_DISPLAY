@@ -7,6 +7,10 @@
 
 #include "App_StreamViewer.h"
 #include "App_BaseViewer.h"
+#include "App_StreamCell.h"
+#include "App_CellPopup.h"
+#include <QTimer>
+#include <QPointer>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -21,7 +25,6 @@ public:
     ~MainWindow();
 
 protected:
-    // 🔹 창 크기 변경 시 즉시 영상 리스케일
     void resizeEvent(QResizeEvent *event) override;
 
 private slots:
@@ -43,7 +46,10 @@ private slots:
 private:
     Ui::MainWindow *ui;
     StreamViewer *viewer;
+    StreamCell   *cells[4];
+    QTimer       *singleClickTimer;
 
     QImage currentFrame;   // UI 렌더링용 프레임
+    QPointer<CellPopup> activePopup;
 };
 

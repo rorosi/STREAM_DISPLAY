@@ -6,11 +6,13 @@
 #include <QMessageBox>
 #include <QDebug>
 #include <QResizeEvent>
+#include <QMouseEvent>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent),
       ui(new Ui::MainWindow),
-      viewer(new StreamViewer(this))
+      viewer(new StreamViewer(this)),
+      singleClickTimer(new QTimer(this))
 {
     ui->setupUi(this);
 
@@ -34,6 +36,33 @@ MainWindow::MainWindow(QWidget *parent)
     connect(viewer, &StreamViewer::statsUpdated,
             this, &MainWindow::updateStats,
             Qt::QueuedConnection);
+
+    // 🔹 Single 탭 videoLabel 클릭 → 팝업
+    singleClickTimer->setSingleShot(true);
+    connect(singleClickTimer, &QTimer::timeout, this, [this]() {
+        if (activePopup) {
+            activePopup->raise();
+            activePopup->activateWindow();
+            return;
+        }
+        QString uri = ui->labelUri->text();
+        activePopup = new CellPopup(viewer, (uri == "--" || uri.isEmpty()) ? "" : uri, this);
+        activePopup->setAttribute(Qt::WA_DeleteOnClose);
+        activePopup->show();
+    });
+    connect(ui->videoLabel, &VideoLabel::clicked, this, [this]() {
+        singleClickTimer->start(250);
+    });
+    connect(ui->videoLabel, &VideoLabel::doubleClicked, this, [this]() {
+        singleClickTimer->stop();
+    });
+    ui->videoLabel->setCursor(Qt::PointingHandCursor);
+
+    // 🔹 멀티스트림 셀 초기화 (더블클릭으로 URI 입력)
+    cells[0] = new StreamCell(ui->cellVideo0, ui->cellUri0, ui->cellFps0, ui->cellStatus0, this);
+    cells[1] = new StreamCell(ui->cellVideo1, ui->cellUri1, ui->cellFps1, ui->cellStatus1, this);
+    cells[2] = new StreamCell(ui->cellVideo2, ui->cellUri2, ui->cellFps2, ui->cellStatus2, this);
+    cells[3] = new StreamCell(ui->cellVideo3, ui->cellUri3, ui->cellFps3, ui->cellStatus3, this);
 }
 
 MainWindow::~MainWindow()
@@ -206,4 +235,5 @@ void MainWindow::on_btnRecord_clicked()
         ui->btnRecord->setText("🔴 Record");
     }
 }
+
 
