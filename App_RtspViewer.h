@@ -11,6 +11,10 @@ public:
     bool start(const QString &uri) override;
     void stop() override;
 
+    void setLatency(int ms) { latencyMs = ms; }
+
 private:
     static void onSrcPadAdded(GstElement *src, GstPad *pad, gpointer user_data);
+
+    int latencyMs = 200;
 };

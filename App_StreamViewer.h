@@ -4,6 +4,7 @@
 #include "App_BaseViewer.h"
 #include "App_RtpViewer.h"
 #include "App_RtspViewer.h"
+#include "App_Setting.h"
 
 #include <opencv2/opencv.hpp>
 
@@ -14,11 +15,13 @@ public:
     explicit StreamViewer(QObject *parent = nullptr);
     ~StreamViewer();
 
-    bool start(const QString &uri);
-    void stop();
+    bool start(const QString &uri) override;
+    void stop() override;
+
+    void setRtspLatency(int ms) { rtspLatencyMs = ms; }
 
     bool saveSnapshot(const QString &path);
-    bool startRecord(const QString &path, double fps = 30.0);
+    bool startRecord(const QString &path, const RecordConfig &cfg = RecordConfig{});
     void stopRecord();
     bool isRecording() const { return recording; }
 
@@ -32,10 +35,9 @@ private:
 
     QObject *activeViewer = nullptr;
     QString currentUri;
+    int rtspLatencyMs = 200;
 
     bool recording = false;
     cv::VideoWriter writer;
-    double recordFps = 30.0;
-    QSize recordSize;
-    QMetaObject::Connection recordConn;  // startRecord 시 연결, stopRecord 시 해제
+    QMetaObject::Connection recordConn;
 };

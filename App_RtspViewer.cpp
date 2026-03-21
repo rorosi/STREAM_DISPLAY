@@ -13,11 +13,11 @@ bool RtspViewer::start(const QString &uri)
 
     // decodebin 자동 협상 파이프라인
     QString desc = QString(
-        "rtspsrc name=src location=%1 latency=200 ! "
+        "rtspsrc name=src location=%1 latency=%2 ! "
         "rtpjitterbuffer ! decodebin name=decoder ! "
         "videoconvert ! video/x-raw,format=RGB ! "
         "appsink name=appsink emit-signals=true sync=false"
-    ).arg(uri);
+    ).arg(uri).arg(latencyMs);
 
     GError *err = nullptr;
     pipeline = gst_parse_launch(desc.toUtf8().constData(), &err);

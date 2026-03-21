@@ -115,9 +115,11 @@ void MainWindow::onSettingsClicked()
         QString newUri = dlg.uri().trimmed();
         if (!newUri.isEmpty()) {
             viewer->stop();
+            viewer->setRtspLatency(dlg.rtspLatency());
             if (viewer->start(newUri)) {
                 ui->labelUri->setText(newUri);
-                qDebug() << "[STREAM] New URI applied:" << newUri;
+                qDebug() << "[STREAM] New URI applied:" << newUri
+                         << "| RTSP latency:" << dlg.rtspLatency() << "ms";
             } else {
                 QMessageBox::warning(this, "Stream Error",
                                      "스트림을 열 수 없습니다.\nURI: " + newUri);
@@ -190,7 +192,7 @@ void MainWindow::on_btnRecord_clicked()
             this, "녹화 파일 저장", defaultName, "Video Files (*.mp4)");
 
         if (!path.isEmpty()) {
-            if (viewer->startRecord(path)) {
+            if (viewer->startRecord(path, DlgSettings::savedRecordConfig())) {
                 QMessageBox::information(this, "Recording",
                                          "녹화를 시작했습니다.\n파일: " + path);
                 ui->btnRecord->setText("🔴 Stop");

@@ -6,35 +6,28 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>300</width>
-    <height>205</height>
+    <width>320</width>
+    <height>420</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>스트림 설정</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
+
+   <!-- 스트림 주소 -->
    <item>
-    <widget class="QFrame" name="frameUriSection">
-     <property name="frameShape">
-      <enum>QFrame::StyledPanel</enum>
+    <widget class="QGroupBox" name="groupUri">
+     <property name="title">
+      <string>스트림 주소</string>
      </property>
-     <property name="frameShadow">
-      <enum>QFrame::Plain</enum>
-     </property>
-     <property name="lineWidth">
-      <number>1</number>
-     </property>
-     <layout class="QVBoxLayout" name="verticalLayoutUri">
+     <layout class="QVBoxLayout" name="layoutUri">
       <item>
-       <widget class="QLabel" name="labelUri">
-        <property name="text">
-         <string>스트림 주소:</string>
+       <widget class="QLineEdit" name="editUri">
+        <property name="placeholderText">
+         <string>rtsp:// 또는 rtp://</string>
         </property>
        </widget>
-      </item>
-      <item>
-       <widget class="QLineEdit" name="editUri"/>
       </item>
       <item>
        <widget class="QLabel" name="labelExample">
@@ -42,16 +35,142 @@
          <string notr="true">color: gray; font-style: italic;</string>
         </property>
         <property name="text">
-         <string>
-rtsp://127.0.0.1:8554/test
-rtp://127.0.0.1:5000?h264
-      </string>
+         <string>rtsp://127.0.0.1:8554/test
+rtp://127.0.0.1:5000?h264</string>
         </property>
        </widget>
       </item>
      </layout>
     </widget>
    </item>
+
+   <!-- RTSP 설정 -->
+   <item>
+    <widget class="QGroupBox" name="groupRtsp">
+     <property name="title">
+      <string>RTSP 설정</string>
+     </property>
+     <layout class="QFormLayout" name="layoutRtsp">
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelLatency">
+        <property name="text">
+         <string>버퍼 지연 (ms):</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSpinBox" name="spinRtspLatency">
+        <property name="minimum">
+         <number>0</number>
+        </property>
+        <property name="maximum">
+         <number>2000</number>
+        </property>
+        <property name="singleStep">
+         <number>50</number>
+        </property>
+        <property name="value">
+         <number>200</number>
+        </property>
+        <property name="suffix">
+         <string> ms</string>
+        </property>
+        <property name="toolTip">
+         <string>LAN: 0~100ms / WAN: 200~500ms</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- 녹화 설정 -->
+   <item>
+    <widget class="QGroupBox" name="groupRecord">
+     <property name="title">
+      <string>녹화 설정</string>
+     </property>
+     <layout class="QFormLayout" name="layoutRecord">
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelCodec">
+        <property name="text">
+         <string>코덱:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="comboCodec">
+        <item>
+         <property name="text">
+          <string>H.264 (avc1)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>MPEG-4 (mp4v)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>XVID</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelBitrate">
+        <property name="text">
+         <string>비트레이트:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="spinBitrate">
+        <property name="minimum">
+         <number>500</number>
+        </property>
+        <property name="maximum">
+         <number>50000</number>
+        </property>
+        <property name="singleStep">
+         <number>500</number>
+        </property>
+        <property name="value">
+         <number>4000</number>
+        </property>
+        <property name="suffix">
+         <string> kbps</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="labelFps">
+        <property name="text">
+         <string>FPS:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QDoubleSpinBox" name="spinFps">
+        <property name="minimum">
+         <double>1.000000000000000</double>
+        </property>
+        <property name="maximum">
+         <double>120.000000000000000</double>
+        </property>
+        <property name="singleStep">
+         <double>1.000000000000000</double>
+        </property>
+        <property name="value">
+         <double>30.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- 버튼 -->
    <item>
     <layout class="QHBoxLayout" name="buttonLayout">
      <item>
@@ -83,6 +202,7 @@ rtp://127.0.0.1:5000?h264
      </item>
     </layout>
    </item>
+
   </layout>
  </widget>
  <resources/>

@@ -20,7 +20,9 @@ bool StreamViewer::start(const QString &uri)
 
     if (uri.startsWith("rtsp://", Qt::CaseInsensitive)) {
         qDebug() << "[STREAM] RTSP mode selected";
-        activeViewer = new RtspViewer(this);
+        auto *rtsp = new RtspViewer(this);
+        rtsp->setLatency(rtspLatencyMs);
+        activeViewer = rtsp;
     }
     else if (uri.startsWith("rtp://", Qt::CaseInsensitive)) {
         qDebug() << "[STREAM] RTP mode selected";
@@ -65,13 +67,11 @@ void StreamViewer::connectViewer(QObject *viewerObj)
     if (!base)
         return;
 
-    // ✅ 프레임 신호 연결
     connect(base, &BaseViewer::newFrame, this, [this](const QImage &img) {
-        lastFrame = img;        // Snapshot 저장용으로 복사
-        emit newFrame(img);     // UI로 전달
+        lastFrame = img;
+        emit newFrame(img);
     });
 
-    // ✅ 상태 및 통계 신호 릴레이
     connect(base, &BaseViewer::statsUpdated,
             this, &StreamViewer::statsUpdated);
 }
@@ -81,7 +81,6 @@ void StreamViewer::connectViewer(QObject *viewerObj)
 // =====================================================
 bool StreamViewer::saveSnapshot(const QString &path)
 {
-    // 1️⃣ activeViewer의 최신 프레임 우선
     if (activeViewer) {
         auto *base = qobject_cast<BaseViewer*>(activeViewer);
         if (base && !base->lastFrame.isNull()) {
@@ -92,7 +91,6 @@ bool StreamViewer::saveSnapshot(const QString &path)
         }
     }
 
-    // 2️⃣ StreamViewer 내부 lastFrame 백업 사용
     if (!lastFrame.isNull()) {
         if (lastFrame.save(path)) {
             qDebug() << "[SNAPSHOT] Saved via StreamViewer:" << path;
@@ -104,11 +102,10 @@ bool StreamViewer::saveSnapshot(const QString &path)
     return false;
 }
 
-
 // =====================================================
 // 🔹 Record 시작
 // =====================================================
-bool StreamViewer::startRecord(const QString &path, double fps)
+bool StreamViewer::startRecord(const QString &path, const RecordConfig &cfg)
 {
     if (recording) {
         qDebug() << "[RECORD] Already recording!";
@@ -120,30 +117,39 @@ bool StreamViewer::startRecord(const QString &path, double fps)
         return false;
     }
 
-    recordSize = lastFrame.size();
-    recordFps = fps;
+    QSize recordSize = lastFrame.size();
 
-    // 🔸 OpenCV VideoWriter 초기화
+    // fourcc 매핑
+    int fourcc;
+    if (cfg.codec == "mp4v")
+        fourcc = cv::VideoWriter::fourcc('m','p','4','v');
+    else if (cfg.codec == "XVID")
+        fourcc = cv::VideoWriter::fourcc('X','V','I','D');
+    else
+        fourcc = cv::VideoWriter::fourcc('a','v','c','1');  // 기본값 H.264
+
     writer.open(
         path.toStdString(),
-        cv::VideoWriter::fourcc('a','v','c','1'),  // mp4 (H.264)
-        recordFps,
+        fourcc,
+        cfg.fps,
         cv::Size(recordSize.width(), recordSize.height()),
         true
     );
 
     if (!writer.isOpened()) {
-        qDebug() << "[RECORD] Failed to open file:" << path;
+        qDebug() << "[RECORD] Failed to open file:" << path
+                 << "codec:" << cfg.codec << "fps:" << cfg.fps;
         return false;
     }
 
     recording = true;
-    qDebug() << "[RECORD] Started:" << path;
+    qDebug() << "[RECORD] Started:" << path
+             << "| codec:" << cfg.codec
+             << "| bitrate:" << cfg.bitrate << "kbps"
+             << "| fps:" << cfg.fps;
 
-    // 🔸 프레임 수신 연결 (recordConn에 저장하여 stopRecord에서 해제)
     recordConn = connect(this, &StreamViewer::newFrame, this, [this](const QImage &img) {
         if (!recording || img.isNull()) return;
-
         if (img.width() <= 0 || img.height() <= 0) return;
 
         QImage rgb = img.convertToFormat(QImage::Format_RGB888);
@@ -167,7 +173,7 @@ void StreamViewer::stopRecord()
         return;
 
     recording = false;
-    disconnect(recordConn);   // 프레임 연결 해제 (누수 방지)
+    disconnect(recordConn);
     writer.release();
     qDebug() << "[RECORD] Stopped.";
 }
