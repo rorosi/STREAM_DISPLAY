@@ -59,10 +59,13 @@ MainWindow::MainWindow(QWidget *parent)
     ui->videoLabel->setCursor(Qt::PointingHandCursor);
 
     // 🔹 멀티스트림 셀 초기화 (더블클릭으로 URI 입력)
-    cells[0] = new StreamCell(ui->cellVideo0, ui->cellUri0, ui->cellFps0, ui->cellStatus0, this);
-    cells[1] = new StreamCell(ui->cellVideo1, ui->cellUri1, ui->cellFps1, ui->cellStatus1, this);
-    cells[2] = new StreamCell(ui->cellVideo2, ui->cellUri2, ui->cellFps2, ui->cellStatus2, this);
-    cells[3] = new StreamCell(ui->cellVideo3, ui->cellUri3, ui->cellFps3, ui->cellStatus3, this);
+    cells[0] = new StreamCell(0, ui->cellVideo0, ui->cellUri0, ui->cellFps0, ui->cellStatus0, this);
+    cells[1] = new StreamCell(1, ui->cellVideo1, ui->cellUri1, ui->cellFps1, ui->cellStatus1, this);
+    cells[2] = new StreamCell(2, ui->cellVideo2, ui->cellUri2, ui->cellFps2, ui->cellStatus2, this);
+    cells[3] = new StreamCell(3, ui->cellVideo3, ui->cellUri3, ui->cellFps3, ui->cellStatus3, this);
+
+    for (auto *cell : cells)
+        cell->restoreUri();
 }
 
 MainWindow::~MainWindow()

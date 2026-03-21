@@ -15,7 +15,7 @@ Snapshot 저장 및 Recording 기능을 제공합니다.
 - ✔ FPS / 해상도 / Codec / Status 정보 표시
 - ✔ QLabel 기반 비율 유지 렌더링
 - ✔ 녹화 품질 설정 (코덱 / 비트레이트 / FPS)
-- ✔ RTSP 버퍼 지연 설정 (LAN/WAN 환경 대응)
+- ✔ RTSP 버퍼 지연 설정
 - ✔ 설정 자동 저장 (QSettings)
 
 ---
@@ -37,7 +37,7 @@ Settings 메뉴에서 다음 항목을 설정할 수 있습니다.
 | 항목 | 설명 | 기본값 |
 |------|------|--------|
 | 스트림 주소 | RTSP / RTP URI | - |
-| RTSP 버퍼 지연 | RTP 지터버퍼 지연 (LAN: 0~100ms / WAN: 200~500ms) | 200ms |
+| RTSP 버퍼 지연 | RTP 지터버퍼 지연 | 200ms |
 | 녹화 코덱 | H.264 / MPEG-4 / XVID | H.264 |
 | 녹화 비트레이트 | 500 ~ 50000 kbps | 4000 kbps |
 | 녹화 FPS | 1 ~ 120 | 30 |

@@ -10,13 +10,14 @@ class StreamCell : public QObject
 {
     Q_OBJECT
 public:
-    explicit StreamCell(QLabel *video, QLabel *uri,
+    explicit StreamCell(int index, QLabel *video, QLabel *uri,
                         QLabel *fps,   QLabel *status,
                         QObject *parent = nullptr);
     ~StreamCell();
 
     void startStream(const QString &uri);
     void stopStream();
+    void restoreUri();
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
@@ -30,6 +31,7 @@ private:
     void openPopup();
     void setStatusDot(bool connected);
 
+    int                  cellIndex;
     StreamViewer        *viewer;
     QTimer              *clickTimer;
     QLabel              *videoLbl;

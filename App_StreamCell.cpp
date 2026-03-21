@@ -5,10 +5,11 @@
 #include <QSettings>
 #include <QDebug>
 
-StreamCell::StreamCell(QLabel *video, QLabel *uri,
+StreamCell::StreamCell(int index, QLabel *video, QLabel *uri,
                        QLabel *fps,   QLabel *status,
                        QObject *parent)
     : QObject(parent)
+    , cellIndex(index)
     , viewer(new StreamViewer(qobject_cast<QWidget*>(parent)))
     , clickTimer(new QTimer(qobject_cast<QWidget*>(parent)))
     , videoLbl(video)
@@ -88,6 +89,8 @@ void StreamCell::startStream(const QString &uri)
     if (viewer->start(uri)) {
         currentUri = uri;
         uriLbl->setText("URI: " + uri);
+        QSettings("StreamDisplay", "StreamDisplay")
+            .setValue(QString("multi/cell%1/uri").arg(cellIndex), uri);
         qDebug() << "[CELL] Started:" << uri;
     } else {
         uriLbl->setText("URI: 연결 실패");
@@ -116,6 +119,17 @@ void StreamCell::stopStream()
     uriLbl->setText("URI: --");
     fpsLbl->setText("-- fps");
     setStatusDot(false);
+    currentUri.clear();
+    QSettings("StreamDisplay", "StreamDisplay")
+        .remove(QString("multi/cell%1/uri").arg(cellIndex));
+}
+
+void StreamCell::restoreUri()
+{
+    QString uri = QSettings("StreamDisplay", "StreamDisplay")
+                      .value(QString("multi/cell%1/uri").arg(cellIndex)).toString();
+    if (!uri.isEmpty())
+        startStream(uri);
 }
 
 // =====================================================
